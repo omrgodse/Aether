@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --background: #06080a;
+  --foreground: #f0f6fc;
+  --primary: #3884ff;
+  --primary-hover: #58a6ff;
+  --secondary: #0d1117;
+  --accent: #79c0ff;
+  --surface: rgba(22, 27, 34, 0.5);
+  --border: rgba(48, 54, 61, 0.4);
+  --success: #3fb950;
+  --warning: #d29922;
+  --error: #f85149;
+  --glass-bg: rgba(13, 17, 23, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-[var(--glass-bg)] backdrop-blur-xl border border-[var(--glass-border)] shadow-[var(--card-shadow)];
+  }
+
+  .premium-card {
+    @apply relative overflow-hidden bg-[#0d1117] border border-[var(--border)] rounded-2xl p-6 transition-all duration-300;
+  }
+
+  .premium-card:hover {
+    @apply border-[var(--primary)]/40 -translate-y-1 shadow-[0_0_30px_rgba(56,132,255,0.1)];
+  }
+
+  .premium-card::before {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[var(--primary)]/50 to-transparent opacity-0 transition-opacity duration-300;
+  }
+
+  .premium-card:hover::before {
+    @apply opacity-100;
+  }
+
+  .btn-primary {
+    @apply bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-5 py-2.5 rounded-xl font-semibold transition-all duration-200 flex items-center gap-2 shadow-lg shadow-[var(--primary)]/20 active:scale-[0.98];
+  }
+
+  .code-block {
+    @apply font-mono text-sm bg-[#010409] rounded-xl border border-[var(--border)] overflow-hidden;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #79c0ff 0%, #3884ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.anim-glow {
+  animation: glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.3; transform: scale(1); }
+  to { opacity: 0.6; transform: scale(1.1); }
+}
+
+@keyframes progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-progress {
+  animation: progress 2s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #21262d;
+  border: 3px solid var(--background);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #30363d;
+}
